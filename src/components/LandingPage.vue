@@ -326,20 +326,54 @@ export default {
     toggleLanguage() {
       this.currentLanguage = this.currentLanguage === 'vi' ? 'en' : 'vi'
     },
-    submitInquiry() {
-      if (this.form.name && this.form.email) {
-        this.submittedMsg = this.currentLanguage === 'vi' 
-          ? "Cảm ơn bạn! Đội ngũ đặt phòng sẽ liên hệ trong vòng 24 giờ."
-          : "Thank you! Our reservation team will reach out within 24 hours."
-        setTimeout(() => { this.submittedMsg = '' }, 4000)
-        this.form = { name: '', email: '', date: '', message: '' }
-      } else {
-        this.submittedMsg = this.currentLanguage === 'vi'
-          ? "Vui lòng cung cấp họ tên và email."
-          : "Please provide name and email."
-        setTimeout(() => { this.submittedMsg = '' }, 2500)
+    async submitInquiry() {
+  if (!this.form.name || !this.form.email) {
+    this.submittedMsg = this.currentLanguage === 'vi'
+      ? "Vui lòng cung cấp họ tên và email."
+      : "Please provide name and email."
+
+    setTimeout(() => {
+      this.submittedMsg = ''
+    }, 2500)
+
+    return
+  }
+
+  try {
+    const response = await fetch('/api/v3/contacts', 
+    { method: 'POST', headers: { 'X-Auth-Token': 'api-key rgw38r8dn5ow0fy4hs14cvzvo69bexgh', 'Content-Type': 'application/json' }, 
+    body: JSON.stringify({ 
+      name: this.form.name, 
+      email: this.form.email, 
+      campaign: { campaignId: 'LgUL0' } }) })
+
+    if (response.ok) {
+      this.submittedMsg = this.currentLanguage === 'vi'
+        ? "Cảm ơn bạn! Đội ngũ đặt phòng sẽ liên hệ trong vòng 24 giờ."
+        : "Thank you! Our reservation team will reach out within 24 hours."
+
+      this.form = {
+        name: '',
+        email: '',
+        date: '',
+        message: ''
       }
-    },
+    } else {
+      throw new Error("API Error")
+    }
+
+  } catch (error) {
+    console.error(error)
+
+    this.submittedMsg = this.currentLanguage === 'vi'
+      ? "Có lỗi xảy ra. Vui lòng thử lại."
+      : "Something went wrong. Please try again."
+  }
+
+  setTimeout(() => {
+    this.submittedMsg = ''
+  }, 4000)
+},
     initScrollAnimations() {
       const elements = document.querySelectorAll('[data-animate="fade-up"]')
       const observer = new IntersectionObserver((entries) => {
