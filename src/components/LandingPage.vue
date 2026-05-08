@@ -40,23 +40,15 @@
     <section class="hero">
       <!-- Video Background -->
       <div class="hero-video-wrapper">
-        <video 
-          ref="heroVideo"
-          class="hero-video" 
-          autoplay 
-          muted 
-          loop 
-          playsinline
-          :src="currentVideo"
-        ></video>
+        <video ref="heroVideo" class="hero-video" autoplay muted loop playsinline :src="currentVideo"></video>
         <div class="hero-video-overlay"></div>
       </div>
-      
+
       <!-- Nút chuyển video -->
       <button class="video-switch-btn" @click="toggleVideo" aria-label="Switch video">
         <i class="fas fa-sync-alt"></i>
       </button>
-      
+
       <div class="hero-overlay">
         <div class="hero-content">
           <div class="hero-badge">{{ t('hero.badge') }}</div>
@@ -66,7 +58,7 @@
           </h1>
           <div class="hero-divider"></div>
           <p class="hero-sub">{{ t('hero.subtitle') }}</p>
-          
+
           <!-- Scroll indicator -->
           <div class="scroll-indicator">
             <span class="scroll-text">{{ currentLanguage === 'vi' ? 'Khám phá' : 'Explore' }}</span>
@@ -77,7 +69,7 @@
     </section>
 
     <!-- Intro Section -->
-    <section class="section-intro wood-bg"  id="intro">
+    <section class="section-intro wood-bg" id="intro">
       <div class="container">
         <div class="intro-grid">
           <div class="intro-content" data-animate="fade-up">
@@ -85,20 +77,27 @@
             <h2 class="section-title-large">{{ t('intro.title') }}</h2>
             <p class="intro-text">{{ t('intro.desc') }}</p>
             <div class="intro-features">
-              <div><i class="fas fa-umbrella-beach feature-icon"></i><p class="feature-text">{{ t('intro.beach') }}</p></div>
-              <div><i class="fas fa-spa feature-icon"></i><p class="feature-text">{{ t('intro.spa') }}</p></div>
-              <div><i class="fas fa-water feature-icon"></i><p class="feature-text">{{ t('intro.pool') }}</p></div>
+              <div><i class="fas fa-umbrella-beach feature-icon"></i>
+                <p class="feature-text">{{ t('intro.beach') }}</p>
+              </div>
+              <div><i class="fas fa-spa feature-icon"></i>
+                <p class="feature-text">{{ t('intro.spa') }}</p>
+              </div>
+              <div><i class="fas fa-water feature-icon"></i>
+                <p class="feature-text">{{ t('intro.pool') }}</p>
+              </div>
             </div>
           </div>
           <div class="intro-image" data-animate="fade-up">
-            <img src="https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Luxury wooden villa" class="rounded-image shadow-2xl">
+            <img src="https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Luxury wooden villa" class="rounded-image shadow-2xl">
           </div>
         </div>
       </div>
     </section>
 
     <!-- Experiences Section -->
-    <section id="experiences" class="section-experiences" >
+    <section id="experiences" class="section-experiences">
       <div class="container text-center">
         <span class="section-label">{{ t('experiences.label') }}</span>
         <h2 class="section-title-centered">{{ t('experiences.title') }}</h2>
@@ -139,7 +138,9 @@
       <div class="container">
         <div class="wellness-grid">
           <div class="wellness-image" data-animate="fade-up">
-            <img src="https://images.pexels.com/photos/4504410/pexels-photo-4504410.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Spa treatment" class="rounded-image shadow-xl">
+            <img
+              src="https://images.pexels.com/photos/4504410/pexels-photo-4504410.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Spa treatment" class="rounded-image shadow-xl">
           </div>
           <div class="wellness-content" data-animate="fade-up">
             <i class="fas fa-seedling wellness-icon"></i>
@@ -194,7 +195,8 @@
               <input type="text" v-model="form.name" :placeholder="t('contact.namePlaceholder')" class="form-input">
               <input type="email" v-model="form.email" :placeholder="t('contact.emailPlaceholder')" class="form-input">
               <input type="text" v-model="form.date" :placeholder="t('contact.datePlaceholder')" class="form-input">
-              <textarea rows="2" v-model="form.message" :placeholder="t('contact.messagePlaceholder')" class="form-textarea"></textarea>
+              <textarea rows="2" v-model="form.message" :placeholder="t('contact.messagePlaceholder')"
+                class="form-textarea"></textarea>
               <button type="submit" class="form-submit">{{ t('contact.submit') }}</button>
               <p v-if="submittedMsg" class="form-success">{{ submittedMsg }}</p>
             </form>
@@ -226,12 +228,12 @@
       </div>
     </footer>
   </div>
-  
+
 </template>
 
 <script>
 export default {
-  
+
   name: 'LandingPage',
   data() {
     return {
@@ -257,7 +259,7 @@ export default {
     }
   },
   computed: {
-     currentVideo() {
+    currentVideo() {
       return this.videos[this.currentVideoIndex]
     },
     experiences() {
@@ -327,53 +329,57 @@ export default {
       this.currentLanguage = this.currentLanguage === 'vi' ? 'en' : 'vi'
     },
     async submitInquiry() {
-  if (!this.form.name || !this.form.email) {
-    this.submittedMsg = this.currentLanguage === 'vi'
-      ? "Vui lòng cung cấp họ tên và email."
-      : "Please provide name and email."
+      if (!this.form.name || !this.form.email) {
+        this.submittedMsg = this.currentLanguage === 'vi'
+          ? "Vui lòng cung cấp họ tên và email."
+          : "Please provide name and email."
 
-    setTimeout(() => {
-      this.submittedMsg = ''
-    }, 2500)
+        setTimeout(() => {
+          this.submittedMsg = ''
+        }, 2500)
 
-    return
-  }
-
-  try {
-    const response = await fetch('/api/v3/contacts', 
-    { method: 'POST', headers: { 'X-Auth-Token': 'api-key rgw38r8dn5ow0fy4hs14cvzvo69bexgh', 'Content-Type': 'application/json' }, 
-    body: JSON.stringify({ 
-      name: this.form.name, 
-      email: this.form.email, 
-      campaign: { campaignId: 'LgUL0' } }) })
-
-    if (response.ok) {
-      this.submittedMsg = this.currentLanguage === 'vi'
-        ? "Cảm ơn bạn ! Đội ngũ đặt phòng sẽ liên hệ trong vòng 24 giờ."
-        : "Thank you! Our reservation team will reach out within 24 hours."
-
-      this.form = {
-        name: '',
-        email: '',
-        date: '',
-        message: ''
+        return
       }
-    } else {
-      throw new Error("API Error")
-    }
 
-  } catch (error) {
-    console.error(error)
+      try {
+        const response = await fetch('../api/contact',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: this.form.name,
+              email: this.form.email,
+              date: this.form.date,
+              message: this.form.message
+            })
+          })
+        if (response.ok) {
+          this.submittedMsg = this.currentLanguage === 'vi'
+            ? "Cảm ơn bạn ! Đội ngũ đặt phòng sẽ liên hệ trong vòng 24 giờ."
+            : "Thank you! Our reservation team will reach out within 24 hours."
 
-    this.submittedMsg = this.currentLanguage === 'vi'
-      ? "Có lỗi xảy ra. Vui lòng thử lại."
-      : "Something went wrong. Please try again."
-  }
+          this.form = {
+            name: '',
+            email: '',
+            date: '',
+            message: ''
+          }
+        } else {
+          throw new Error("API Error")
+        }
 
-  setTimeout(() => {
-    this.submittedMsg = ''
-  }, 4000)
-},
+      } catch (error) {
+        console.error(error)
+
+        this.submittedMsg = this.currentLanguage === 'vi'
+          ? "Có lỗi xảy ra. Vui lòng thử lại."
+          : "Something went wrong. Please try again."
+      }
+
+      setTimeout(() => {
+        this.submittedMsg = ''
+      }, 4000)
+    },
     initScrollAnimations() {
       const elements = document.querySelectorAll('[data-animate="fade-up"]')
       const observer = new IntersectionObserver((entries) => {
