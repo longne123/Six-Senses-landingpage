@@ -349,7 +349,7 @@ export default {
 
     if (response.ok) {
       this.submittedMsg = this.currentLanguage === 'vi'
-        ? "Cảm ơn bạn! Đội ngũ đặt phòng sẽ liên hệ trong vòng 24 giờ."
+        ? "Cảm ơn bạn ! Đội ngũ đặt phòng sẽ liên hệ trong vòng 24 giờ."
         : "Thank you! Our reservation team will reach out within 24 hours."
 
       this.form = {
