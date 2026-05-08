@@ -342,17 +342,20 @@ export default {
       }
 
       try {
-        const response = await fetch('../api/contact',
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name: this.form.name,
-              email: this.form.email,
-              date: this.form.date,
-              message: this.form.message
-            })
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: this.form.name,
+            email: this.form.email,
+            date: this.form.date,
+            message: this.form.message
           })
+        })
+
+
         if (response.ok) {
           this.submittedMsg = this.currentLanguage === 'vi'
             ? "Cảm ơn bạn ! Đội ngũ đặt phòng sẽ liên hệ trong vòng 24 giờ."
