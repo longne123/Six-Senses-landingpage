@@ -328,61 +328,50 @@ export default {
     toggleLanguage() {
       this.currentLanguage = this.currentLanguage === 'vi' ? 'en' : 'vi'
     },
-    async submitInquiry() {
-      if (!this.form.name || !this.form.email) {
-        this.submittedMsg = this.currentLanguage === 'vi'
-          ? "Vui lòng cung cấp họ tên và email."
-          : "Please provide name and email."
+async submitInquiry() {
+  try {
 
-        setTimeout(() => {
-          this.submittedMsg = ''
-        }, 2500)
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name: this.form.name,
+        email: this.form.email,
+        date: this.form.date,
+        message: this.form.message
+      })
+    })
 
-        return
-      }
+    const data = await response.json()
 
-      try {
-        fetch('/api/contact', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            name: this.form.name,
-            email: this.form.email,
-            date: this.form.date,
-            message: this.form.message
-          })
-        })
+    console.log(data)
 
+    if (response.ok) {
 
-        if (response.ok) {
-          this.submittedMsg = this.currentLanguage === 'vi'
-            ? "Cảm ơn bạn ! Đội ngũ đặt phòng sẽ liên hệ trong vòng 24 giờ."
-            : "Thank you! Our reservation team will reach out within 24 hours."
+      this.submittedMsg =
+        this.currentLanguage === 'vi'
+          ? 'Gửi thành công!'
+          : 'Success!'
 
-          this.form = {
-            name: '',
-            email: '',
-            date: '',
-            message: ''
-          }
-        } else {
-          throw new Error("API Error")
-        }
+    } else {
 
-      } catch (error) {
-        console.error(error)
+      console.log(data)
 
-        this.submittedMsg = this.currentLanguage === 'vi'
-          ? "Có lỗi xảy ra. Vui lòng thử lại."
-          : "Something went wrong. Please try again."
-      }
+      throw new Error(data.message || 'API Error')
+    }
 
-      setTimeout(() => {
-        this.submittedMsg = ''
-      }, 4000)
-    },
+  } catch (error) {
+
+    console.error(error)
+
+    this.submittedMsg =
+      this.currentLanguage === 'vi'
+        ? 'Có lỗi xảy ra'
+        : 'Something went wrong'
+  }
+},
     initScrollAnimations() {
       const elements = document.querySelectorAll('[data-animate="fade-up"]')
       const observer = new IntersectionObserver((entries) => {
