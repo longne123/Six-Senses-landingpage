@@ -830,50 +830,57 @@ h2 {
 }
 
 /* Wellness */
-.wellness-icon {
-  font-size: 2.5rem;
-  color: var(--ocean-deep);
-  margin-bottom: 1rem;
+.wellness-image {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 24px;
 }
 
-.gold-divider {
-  width: 5rem;
-  height: 2px;
-  background: linear-gradient(90deg, var(--gold-accent), transparent);
-  margin: 1rem 0;
+.spa-slider-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  border-radius: 24px;
+
+  transition: 0.4s ease;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.18);
 }
 
-.wellness-text {
-  color: #57534e;
-  margin-top: 0.5rem;
-  line-height: 1.8;
-  font-weight: 300;
+/* buttons */
+.spa-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.85);
+  cursor: pointer;
+
+  font-size: 22px;
+  z-index: 2;
+
+  transition: 0.3s;
 }
 
-.wellness-list {
-  margin-top: 1.5rem;
-  list-style: none;
-  color: #44403c;
+.spa-nav:hover {
+  background: white;
+  transform: translateY(-50%) scale(1.08);
 }
 
-.wellness-list li {
-  margin-top: 0.75rem;
-  transition: transform 0.3s ease;
+.spa-prev {
+  left: 16px;
 }
 
-.wellness-list li:hover {
-  transform: translateX(5px);
-}
-
-.check-icon {
-  color: var(--ocean-deep);
-  margin-right: 0.75rem;
-  transition: all 0.3s ease;
-}
-
-.wellness-list li:hover .check-icon {
-  color: var(--gold-accent);
-  transform: scale(1.1);
+.spa-next {
+  right: 16px;
 }
 
 /* Testimonial */
