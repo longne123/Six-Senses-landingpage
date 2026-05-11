@@ -19,25 +19,11 @@
             <button class="lang-switch" @click="toggleLanguage">
               <i class="fas fa-globe"></i> {{ currentLanguage === 'vi' ? 'EN' : 'VI' }}
             </button>
-            <button class="btn-outline-luxury btn-small">{{ t('nav.book') }}</button>
+            <!-- nút -->
+            <!-- <button class="btn-outline-luxury btn-small">{{ t('nav.book') }}</button> -->
           </div>
         </div>
       </nav>
-
-      <!-- Hero Section -->
-      <!-- <section class="hero">
-      <div class="hero-overlay">
-        <div class="hero-content">
-          <div class="hero-badge">{{ t('hero.badge') }}</div>
-          <h1 class="hero-title">{{ t('hero.title') }}<br>{{ t('hero.titleCont') }}</h1>
-          <p class="hero-sub">{{ t('hero.subtitle') }}</p>
-          <div class="hero-buttons">
-            <button class="btn-solid-luxury">{{ t('hero.btn1') }}</button>
-            <button class="btn-outline-white">{{ t('hero.btn2') }}</button>
-          </div>
-        </div>
-      </div>
-    </section> -->
       <section class="hero">
         <!-- Video Background -->
         <div class="hero-video-wrapper">
@@ -91,8 +77,8 @@
             </div>
             <div class="intro-image" data-animate="fade-up">
               <img
-                src="https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg?auto=compress&cs=tinysrgb&w=800"
-                alt="Luxury wooden villa" class="rounded-image shadow-2xl">
+                src="/DT/a2.jpg"
+                alt="Luxury wooden villa" class="rounded-image shadow-2xl intro-img">
             </div>
           </div>
         </div>
